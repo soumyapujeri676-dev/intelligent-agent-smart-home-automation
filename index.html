@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis AI • Intelligent Agent for Smart Home Automation | BCS515B</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- =========================================================
+         SaaS HEADER & NAVIGATION
+    ========================================================= -->
+    <header class="saas-header">
+        <div class="brand-section">
+            <div class="brand-icon">🏠</div>
+            <div class="brand-info">
+                <div class="brand-title">
+                    <span>Aegis AI</span>
+                    <span style="font-weight: 400; color: var(--text-muted); font-size: 0.95rem;">•</span>
+                    <span style="font-size: 0.95rem; color: #cbd5e1; font-weight: 600;">Smart Home Intelligence</span>
+                    <span class="card-badge" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; border-color: rgba(59, 130, 246, 0.3);">BCS515B</span>
+                </div>
+                <div class="brand-tagline">Autonomous Rule-Based & Multi-Objective Utility Agent with Safety Preemption</div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-pill-group">
+            <button class="nav-pill active" data-tab="tab-dashboard">
+                <span>🎛️</span> <span>Live Dashboard</span>
+            </button>
+            <button class="nav-pill" data-tab="tab-tests">
+                <span>🧪</span> <span>College Test Cases</span>
+            </button>
+            <button class="nav-pill" data-tab="tab-logs">
+                <span>📜</span> <span>Action Audit Log</span>
+            </button>
+            <button class="nav-pill" data-tab="tab-theory">
+                <span>🧠</span> <span>AI Theory & Viva</span>
+            </button>
+        </nav>
+
+        <!-- Quick Action Toolbar -->
+        <div class="header-actions">
+            <!-- System Status -->
+            <div class="system-status-indicator" id="systemStatusPill">
+                <span class="status-dot"></span>
+                <span id="systemStatusText">SYSTEM NORMAL</span>
+            </div>
+
+            <!-- Auto-Drift Simulation -->
+            <button class="btn-secondary" id="autoDriftToggleBtn" onclick="toggleAutoDrift()" title="Toggle simulated day/night environmental drift">
+                <span id="driftIcon">⚡</span>
+                <span id="driftText">Auto Drift</span>
+            </button>
+
+            <!-- Reset / New Session Button -->
+            <button class="btn-secondary" onclick="resetSession()" title="Reset all sensors to factory defaults and clear current session">
+                <span>🔄</span> <span>Reset Session</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         MAIN APPLICATION CONTAINER
+    ========================================================= -->
+    <main>
+
+        <!-- =====================================================
+             TAB 1: LIVE DASHBOARD & INTERACTIVE SIMULATOR
+        ===================================================== -->
+        <section id="tab-dashboard" class="tab-pane active">
+            <div class="saas-grid">
+                
+                <!-- ---------------------------------------------
+                     LEFT COLUMN: SENSOR INPUTS & SCENARIOS
+                --------------------------------------------- -->
+                <div class="saas-card">
+                    <div class="card-title-row">
+                        <span class="card-heading">📡 Sensor Inputs & Telemetry</span>
+                        <span class="card-badge">CALIBRATED</span>
+                    </div>
+
+                    <!-- "Load Sample Data / Try Example" Card -->
+                    <div class="example-scenario-banner">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.78rem; font-weight: 700; color: #93c5fd;">💡 Try Preset Scenarios</span>
+                            <span style="font-size: 0.7rem; color: var(--text-muted);">Instant Load</span>
+                        </div>
+                        <select id="scenarioDropdown" class="scenario-select-dropdown" onchange="loadSelectedScenario(this.value)">
+                            <option value="">-- Choose an Example Scenario --</option>
+                            <option value="SC_HOT_SUMMER">☀️ Midsummer Heatwave (35.5°C)</option>
+                            <option value="SC_NIGHT_WORK">📖 Late Night Study (45 Lux)</option>
+                            <option value="SC_VACANT_DAY">🌱 Empty House Eco-Mode</option>
+                            <option value="SC_FIRE_EMERGENCY">🔥 Kitchen Smoke Hazard</option>
+                            <option value="SC_HEAT_FIRE_CONFLICT">⚡ Extreme Heat + Smoke Conflict</option>
+                        </select>
+                    </div>
+
+                    <!-- Temperature Sensor -->
+                    <div class="sensor-control-card">
+                        <div class="sensor-title-row">
+                            <span class="sensor-label">🌡️ Temperature</span>
+                            <span class="sensor-metric-pill" id="tempDisplay">24.0 °C</span>
+                        </div>
+                        <input type="range" id="tempSlider" class="saas-slider" min="10" max="50" step="0.5" value="24">
+                        <div class="preset-chip-row">
+                            <button class="preset-chip-btn" onclick="setTemperature(16)">16°C (Cold)</button>
+                            <button class="preset-chip-btn" onclick="setTemperature(23)">23°C (Ideal)</button>
+                            <button class="preset-chip-btn" onclick="setTemperature(29)">29°C (Warm)</button>
+                            <button class="preset-chip-btn" onclick="setTemperature(36)">36°C (Hot)</button>
+                        </div>
+                    </div>
+
+                    <!-- Ambient Light Sensor -->
+                    <div class="sensor-control-card">
+                        <div class="sensor-title-row">
+                            <span class="sensor-label">💡 Ambient Light</span>
+                            <span class="sensor-metric-pill" id="lightDisplay">450 Lux</span>
+                        </div>
+                        <input type="range" id="lightSlider" class="saas-slider" min="0" max="1000" step="10" value="450">
+                        <div class="preset-chip-row">
+                            <button class="preset-chip-btn" onclick="setLight(20)">20 Lx (Night)</button>
+                            <button class="preset-chip-btn" onclick="setLight(150)">150 Lx (Dim)</button>
+                            <button class="preset-chip-btn" onclick="setLight(450)">450 Lx (Normal)</button>
+                            <button class="preset-chip-btn" onclick="setLight(850)">850 Lx (Bright)</button>
+                        </div>
+                    </div>
+
+                    <!-- Occupancy Sensor (PIR) -->
+                    <div class="sensor-control-card">
+                        <div class="switch-row">
+                            <span class="sensor-label">🚶 Occupancy (PIR)</span>
+                            <label class="modern-switch">
+                                <input type="checkbox" id="occupancyToggle">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.75rem; color: var(--text-secondary);">Detected Occupants:</span>
+                            <div class="preset-chip-row">
+                                <button class="preset-chip-btn" onclick="setOccupants(0)">0 (Empty)</button>
+                                <button class="preset-chip-btn" onclick="setOccupants(1)">1</button>
+                                <button class="preset-chip-btn" onclick="setOccupants(3)">3+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Smoke / Fire Hazard Sensor -->
+                    <div class="sensor-control-card" style="border-color: rgba(239, 68, 68, 0.35);">
+                        <div class="switch-row">
+                            <span class="sensor-label" style="color: #fca5a5;">🔥 Smoke / Hazard Sensor</span>
+                            <label class="modern-switch">
+                                <input type="checkbox" id="smokeToggle">
+                                <span class="switch-slider danger-switch"></span>
+                            </label>
+                        </div>
+                        <div style="font-size: 0.72rem; color: #f87171;">
+                            Triggers life-safety emergency preemption (Priority 100).
+                        </div>
+                    </div>
+
+                    <!-- Inline Input Validation Warning Box (User-Friendly Error Handling) -->
+                    <div id="validationWarningBox" style="display: none; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: var(--radius-sm); padding: 0.6rem; font-size: 0.75rem; color: #fbbf24;">
+                        ⚠️ <span id="validationWarningText">Input warning</span>
+                    </div>
+
+                </div>
+
+                <!-- ---------------------------------------------
+                     CENTER COLUMN: INTERACTIVE ROOM & STRUCTURED OUTPUT
+                --------------------------------------------- -->
+                <div class="center-column">
+                    
+                    <!-- 2D Room Floorplan Visualizer -->
+                    <div class="room-stage-container" id="roomContainer">
+                        <!-- Lighting Gradient Overlay -->
+                        <div class="room-lighting-gradient" id="roomLightGradient"></div>
+
+                        <!-- Drifting Smoke Overlay -->
+                        <div class="smoke-cloud-layer" id="smokeCloudLayer"></div>
+
+                        <!-- Smart Ceiling Light -->
+                        <div class="room-device light-chassis">
+                            <div class="bulb-core" id="ceilingBulb"></div>
+                        </div>
+
+                        <!-- Smoke Detector -->
+                        <div class="room-device smoke-detector-chassis">
+                            <div class="smoke-led" id="smokeLed"></div>
+                        </div>
+
+                        <!-- Fire Sprinkler System -->
+                        <div class="room-device sprinkler-chassis">
+                            <div class="sprinkler-spray" id="sprinklerSpray"></div>
+                        </div>
+
+                        <!-- Smart HVAC Chassis & Airflow -->
+                        <div class="room-device hvac-chassis">
+                            <div class="hvac-readout">
+                                <span id="hvacModeLabel">HVAC: OFF</span>
+                                <span id="hvacSetpointLabel">--°C</span>
+                            </div>
+                            <div class="hvac-airflow" id="hvacAirflow"></div>
+                        </div>
+
+                        <!-- Occupant Presence -->
+                        <div class="occupant-presence-zone vacant" id="occupantZone">
+                            <div class="occupant-avatar" id="avatarDisplay">👤</div>
+                            <span class="occupant-tag" id="occupantTag">Room Vacant</span>
+                        </div>
+
+                        <!-- Live In-Room HUD -->
+                        <div class="room-live-hud">
+                            <div>🌡️ Temp: <strong id="hudTemp">24.0°C</strong></div>
+                            <div>💡 Illuminance: <strong id="hudLight">450 Lux</strong></div>
+                            <div>👥 Presence: <strong id="hudOcc">Empty</strong></div>
+                            <div>🚨 Safety: <strong id="hudSmoke" style="color: #4ade80;">CLEAR</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Structured Actionable AI Output Card -->
+                    <div class="structured-output-card" id="outputCard">
+                        
+                        <!-- Output Header & Utility Action Buttons -->
+                        <div class="output-action-bar">
+                            <div class="output-heading-group">
+                                <span class="card-heading">🧠 AI Deliberation Verdict</span>
+                                <span class="card-badge" id="reasoningBadge">PERCEIVE-REASON-ACT</span>
+                            </div>
+
+                            <!-- Utility Buttons (Copy Result, Download JSON, Export) -->
+                            <div class="action-btn-group">
+                                <button class="btn-secondary" onclick="copyVerdictToClipboard()" title="Copy structured markdown verdict to clipboard">
+                                    <span>📋</span> <span>Copy Result</span>
+                                </button>
+                                <button class="btn-secondary" onclick="downloadDecisionJSON()" title="Download decision payload as JSON file">
+                                    <span>💾</span> <span>JSON</span>
+                                </button>
+                                <button class="btn-secondary" onclick="switchTab('tab-logs')" title="Jump to full action audit log">
+                                    <span>📜</span> <span>View Logs</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Executive Verdict Banner -->
+                        <div class="executive-verdict-box" id="verdictBox">
+                            <div class="verdict-header" id="verdictHeader">
+                                <span>⚖️ TIER 3: ENERGY CONSERVATION ENGAGED</span>
+                            </div>
+                            <div class="verdict-body" id="verdictBody">
+                                Room is unoccupied. The agent has powered down all high-wattage electrical devices to maximize energy efficiency while maintaining baseline monitoring.
+                            </div>
+                        </div>
+
+                        <!-- Multi-Attribute Utility Comparison Grid -->
+                        <div class="metrics-comparison-grid">
+                            <div class="metric-cell">
+                                <span class="metric-title">Comfort (Uc)</span>
+                                <span class="metric-val" id="scoreComfort">100%</span>
+                                <div class="progress-track"><div class="progress-fill" id="trackComfort" style="width: 100%; background: #38bdf8;"></div></div>
+                            </div>
+                            <div class="metric-cell">
+                                <span class="metric-title">Energy (Ue)</span>
+                                <span class="metric-val" id="scoreEnergy">98%</span>
+                                <div class="progress-track"><div class="progress-fill" id="trackEnergy" style="width: 98%; background: #34d399;"></div></div>
+                            </div>
+                            <div class="metric-cell">
+                                <span class="metric-title">Safety (Us)</span>
+                                <span class="metric-val" id="scoreSafety">100%</span>
+                                <div class="progress-track"><div class="progress-fill" id="trackSafety" style="width: 100%; background: #f87171;"></div></div>
+                            </div>
+                            <div class="metric-cell" style="border-color: rgba(59, 130, 246, 0.4);">
+                                <span class="metric-title" style="color: #93c5fd;">Overall Utility (U)</span>
+                                <span class="metric-val" id="scoreTotal" style="color: #60a5fa;">99%</span>
+                                <div class="progress-track"><div class="progress-fill" id="trackTotal" style="width: 99%; background: #3b82f6;"></div></div>
+                            </div>
+                        </div>
+
+                        <!-- Rule Conflict & Priority Preemption Matrix -->
+                        <div class="conflict-trace-box" id="conflictTraceBox">
+                            <div style="font-size: 0.72rem; font-weight: 700; color: #94a3b8; text-transform: uppercase;">
+                                Active Rule Execution & Conflict Arbitration Trace
+                            </div>
+                            <div id="ruleTraceContent">
+                                <div class="trace-item">
+                                    <span>R_ENERGY_EMPTY_ROOM (Priority 40)</span>
+                                    <span class="card-badge" style="color: #34d399;">EXECUTED</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ---------------------------------------------
+                     RIGHT COLUMN: ACTUATOR DIRECTIVES & PRIORITY HIERARCHY
+                --------------------------------------------- -->
+                <div class="saas-card right-column">
+                    <div class="card-title-row">
+                        <span class="card-heading">⚙️ Actuator Directives</span>
+                        <span class="card-badge" id="actuatorGridBadge">DISPATCHED</span>
+                    </div>
+
+                    <!-- Actuator Device Cards -->
+                    <div class="actuator-device-grid">
+                        
+                        <!-- HVAC -->
+                        <div class="actuator-card-item">
+                            <div class="actuator-meta-info">
+                                <span class="actuator-name">❄️ Smart HVAC Compressor</span>
+                                <span class="actuator-detail" id="actuatorHvacSub">Setpoint: Standby</span>
+                            </div>
+                            <span class="actuator-status-pill" id="pillHvac">OFF</span>
+                        </div>
+
+                        <!-- Smart Lighting -->
+                        <div class="actuator-card-item">
+                            <div class="actuator-meta-info">
+                                <span class="actuator-name">💡 Smart Dimmable Lights</span>
+                                <span class="actuator-detail" id="actuatorLightSub">0% Output (0W)</span>
+                            </div>
+                            <span class="actuator-status-pill" id="pillLight">OFF</span>
+                        </div>
+
+                        <!-- Alarm Siren -->
+                        <div class="actuator-card-item">
+                            <div class="actuator-meta-info">
+                                <span class="actuator-name">🚨 Emergency Acoustic Siren</span>
+                                <span class="actuator-detail" id="actuatorAlarmSub">System Normal</span>
+                            </div>
+                            <span class="actuator-status-pill" id="pillAlarm">SILENT</span>
+                        </div>
+
+                        <!-- Fire Sprinkler -->
+                        <div class="actuator-card-item">
+                            <div class="actuator-meta-info">
+                                <span class="actuator-name">🚿 Fire Sprinkler Valve</span>
+                                <span class="actuator-detail" id="actuatorSprinklerSub">Water pressure normal</span>
+                            </div>
+                            <span class="actuator-status-pill" id="pillSprinkler">OFF</span>
+                        </div>
+
+                        <!-- Exhaust Ventilation -->
+                        <div class="actuator-card-item">
+                            <div class="actuator-meta-info">
+                                <span class="actuator-name">🌀 Air Exhaust Ventilation</span>
+                                <span class="actuator-detail" id="actuatorVentSub">Standard airflow</span>
+                            </div>
+                            <span class="actuator-status-pill" id="pillVent">OFF</span>
+                        </div>
+
+                        <!-- Power Management Grid -->
+                        <div class="actuator-card-item">
+                            <div class="actuator-meta-info">
+                                <span class="actuator-name">⚡ Power Distribution Relay</span>
+                                <span class="actuator-detail" id="actuatorPowerSub">Load: ~5 Watts</span>
+                            </div>
+                            <span class="actuator-status-pill eco" id="pillPower">ECO SAVER</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Priority Hierarchy Arbiter Box -->
+                    <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 0.75rem; display: flex; flex-direction: column; gap: 0.4rem;">
+                        <span style="font-size: 0.7rem; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Arbitration Priority Hierarchy</span>
+                        <div class="trace-item" id="tierSafetyItem">
+                            <span>Tier 1: Life Safety & Smoke Mitigation</span>
+                            <span class="card-badge" style="color: #f87171;">Pri: 100</span>
+                        </div>
+                        <div class="trace-item" id="tierComfortItem">
+                            <span>Tier 2: Occupant Comfort Optimization</span>
+                            <span class="card-badge" style="color: #60a5fa;">Pri: 60</span>
+                        </div>
+                        <div class="trace-item" id="tierEnergyItem">
+                            <span>Tier 3: Empty Room Energy Conservation</span>
+                            <span class="card-badge" style="color: #34d399;">Pri: 40</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 2: UNIVERSITY TEST CASES RUNNER (BCS515B)
+        ===================================================== -->
+        <section id="tab-tests" class="tab-pane">
+            <div class="test-suite-header">
+                <div>
+                    <h2 style="font-size: 1.25rem; font-weight: 700; color: #ffffff;">University Assignment: 5 Mandatory Test Cases</h2>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                        Verification suite for the Artificial Intelligence (BCS515B) syllabus: cooling, illuminance compensation, vacant power conservation, emergency smoke alerts, and safety priority preemption.
+                    </p>
+                </div>
+                <div style="display: flex; gap: 0.6rem;">
+                    <button class="btn-saas-primary" onclick="runAllCollegeTests()">
+                        <span>🚀</span> <span>Run All 5 Test Cases</span>
+                    </button>
+                    <button class="btn-secondary" onclick="resetTestsToDefault()">Reset Status</button>
+                </div>
+            </div>
+
+            <!-- Test Cases Grid -->
+            <div class="test-grid" id="testCasesContainer">
+                <!-- Dynamically injected via JavaScript -->
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 3: ACTION AUDIT LOG
+        ===================================================== -->
+        <section id="tab-logs" class="tab-pane">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 1rem; flex-wrap: wrap;">
+                <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                    <input type="text" id="logSearch" class="scenario-select-dropdown" style="min-width: 280px;" placeholder="🔍 Filter action logs by keyword..." onkeyup="filterLogs()">
+                    <select id="logCategoryFilter" class="scenario-select-dropdown" style="min-width: 150px;" onchange="filterLogs()">
+                        <option value="ALL">All Categories</option>
+                        <option value="SAFETY">Safety Only</option>
+                        <option value="COMFORT">Comfort Only</option>
+                        <option value="ENERGY">Energy Only</option>
+                        <option value="CONFLICT">Conflicts Only</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn-secondary" onclick="exportLogsCSV()">📥 Export CSV</button>
+                    <button class="btn-secondary" onclick="exportLogsJSON()">📄 Export JSON</button>
+                    <button class="btn-secondary" onclick="clearLogs()">🗑️ Clear Audit Log</button>
+                </div>
+            </div>
+
+            <div class="log-table-wrap">
+                <table class="saas-table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Percept Vector (T, L, Occ, Smoke)</th>
+                            <th>Active Rule</th>
+                            <th>Category</th>
+                            <th>Utility (U)</th>
+                            <th>Dispatched Actuators</th>
+                            <th>Decision Justification</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 4: ACADEMIC THEORY & VIVA PREPARATION
+        ===================================================== -->
+        <section id="tab-theory" class="tab-pane">
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                
+                <div class="saas-card">
+                    <span class="card-heading">🎯 1. Intelligent Agent Formulation & Architecture</span>
+                    <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6;">
+                        In Artificial Intelligence (BCS515B), an agent maps sequences of environmental percepts to concrete actuator actions: \( f: P^* \to A \). This project implements a <strong>Hybrid Goal-Driven & Multi-Attribute Utility Agent with Priority Arbitration</strong>.
+                    </p>
+                    <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6;">
+                        Rather than using isolated if-else statements, the agent continuously computes a quantitative utility score \( U \in [0, 100] \) balancing three objectives:
+                    </p>
+                    <ul style="margin-left: 1.5rem; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7;">
+                        <li><strong>Life-Safety (Priority 100):</strong> Absolute zero tolerance for fire/smoke hazards. Preempts all lower operational goals.</li>
+                        <li><strong>Occupant Comfort (Priority 50–65):</strong> Regulates ambient temperature (22°C–24°C) and indoor lighting (350–550 Lux).</li>
+                        <li><strong>Energy Conservation (Priority 40):</strong> Minimizes idle wattage draw whenever the room is vacant.</li>
+                    </ul>
+                </div>
+
+                <div class="saas-card">
+                    <span class="card-heading">📋 2. PEAS Specification Table</span>
+                    <table class="saas-table" style="margin-top: 0.5rem;">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>System Specification</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>P - Performance Measure</strong></td>
+                                <td>Maximize comfort \( U_c \), minimize power consumption \( U_e \), eliminate life hazard \( U_s \). Total utility: \( U = w_s U_s + w_c U_c + w_e U_e \).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>E - Environment</strong></td>
+                                <td>Partially observable, dynamic, continuous (temperature and lux), sequential, multi-objective.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>A - Actuators</strong></td>
+                                <td>Smart HVAC Compressor, Dimmable Lights, Emergency Siren (95dB), Fire Sprinkler Valve, Exhaust Fan, Power Isolation Relay.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>S - Sensors</strong></td>
+                                <td>Temperature Sensor (°C), Ambient Light Sensor (Lux), PIR Occupancy Sensor (Boolean/Count), Smoke/Hazard Sensor.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="saas-card">
+                    <span class="card-heading">🎓 3. High-Yield Viva Voce Questions & Answers</span>
+                    
+                    <div style="background: var(--bg-input); border-left: 3px solid var(--primary); padding: 0.85rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 0.75rem;">
+                        <strong style="color: #ffffff; font-size: 0.88rem;">Q1: What type of AI agent is implemented in this project?</strong>
+                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.3rem;">
+                            <strong>Ans:</strong> It is a <em>Utility-Based Agent</em> integrated with a <em>Priority Rule Engine</em>. Rather than executing disjoint reflex rules blindly, it evaluates an explicit utility function \( U(s) \) across comfort, energy, and safety, while enforcing strict priority hierarchies for emergency situations.
+                        </p>
+                    </div>
+
+                    <div style="background: var(--bg-input); border-left: 3px solid var(--primary); padding: 0.85rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 0.75rem;">
+                        <strong style="color: #ffffff; font-size: 0.88rem;">Q2: Why does the agent shut down the HVAC during a smoke event even if the temperature is 38.5°C?</strong>
+                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.3rem;">
+                            <strong>Ans:</strong> In building safety engineering, recirculating HVAC systems circulate toxic smoke throughout the residence and supply fresh oxygen that feeds fire combustion. The agent assigns Priority 100 to life safety, preempting cooling and engaging the emergency exhaust system instead.
+                        </p>
+                    </div>
+
+                    <div style="background: var(--bg-input); border-left: 3px solid var(--primary); padding: 0.85rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;">
+                        <strong style="color: #ffffff; font-size: 0.88rem;">Q3: How is dynamic utility weighting applied?</strong>
+                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.3rem;">
+                            <strong>Ans:</strong> When smoke is detected, the safety weight \( w_s \) dynamically increases to 0.90, dominating all decisions. When the room is vacant, the energy weight \( w_e \) rises to 0.70 to maximize power savings. When occupied, comfort and energy are balanced (\( w_c = 0.50, w_e = 0.30 \)).
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         TOAST NOTIFICATION CONTAINER
+    ========================================================= -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+    <footer>
+        Aegis AI Smart Home Intelligence System • Academic Course BCS515B (Artificial Intelligence) • 3rd-Year Computer Science Engineering
+    </footer>
+
+    <!-- =========================================================
+         SCRIPTS & SaaS UI CONTROLLER
+    ========================================================= -->
+    <script src="agent.js"></script>
+    <script>
+        // ==========================================
+        // APPLICATION CONTROLLER & REACTIVE STORE
+        // ==========================================
+
+        const agent = new SmartHomeAgent();
+        let autoDriftInterval = null;
+        let driftCycleCount = 0;
+        let lastDecision = null;
+
+        // Current Percept State
+        const currentInputs = {
+            temperature: 24.0,
+            light: 450,
+            occupancy: false,
+            occupantCount: 0,
+            smoke: false
+        };
+
+        // DOM Element Cache
+        const tempSlider = document.getElementById('tempSlider');
+        const tempDisplay = document.getElementById('tempDisplay');
+        const lightSlider = document.getElementById('lightSlider');
+        const lightDisplay = document.getElementById('lightDisplay');
+        const occupancyToggle = document.getElementById('occupancyToggle');
+        const smokeToggle = document.getElementById('smokeToggle');
+        const scenarioDropdown = document.getElementById('scenarioDropdown');
+
+        // Room Canvas Elements
+        const roomLightGradient = document.getElementById('roomLightGradient');
+        const smokeCloudLayer = document.getElementById('smokeCloudLayer');
+        const ceilingBulb = document.getElementById('ceilingBulb');
+        const smokeLed = document.getElementById('smokeLed');
+        const sprinklerSpray = document.getElementById('sprinklerSpray');
+        const hvacAirflow = document.getElementById('hvacAirflow');
+        const hvacModeLabel = document.getElementById('hvacModeLabel');
+        const hvacSetpointLabel = document.getElementById('hvacSetpointLabel');
+        const occupantZone = document.getElementById('occupantZone');
+        const occupantTag = document.getElementById('occupantTag');
+        const avatarDisplay = document.getElementById('avatarDisplay');
+        const systemStatusPill = document.getElementById('systemStatusPill');
+        const systemStatusText = document.getElementById('systemStatusText');
+
+        // HUD Elements
+        const hudTemp = document.getElementById('hudTemp');
+        const hudLight = document.getElementById('hudLight');
+        const hudOcc = document.getElementById('hudOcc');
+        const hudSmoke = document.getElementById('hudSmoke');
+
+        // Output Card Elements
+        const outputCard = document.getElementById('outputCard');
+        const verdictBox = document.getElementById('verdictBox');
+        const verdictHeader = document.getElementById('verdictHeader');
+        const verdictBody = document.getElementById('verdictBody');
+        const ruleTraceContent = document.getElementById('ruleTraceContent');
+
+        // Utility Gauges
+        const scoreComfort = document.getElementById('scoreComfort');
+        const scoreEnergy = document.getElementById('scoreEnergy');
+        const scoreSafety = document.getElementById('scoreSafety');
+        const scoreTotal = document.getElementById('scoreTotal');
+        const trackComfort = document.getElementById('trackComfort');
+        const trackEnergy = document.getElementById('trackEnergy');
+        const trackSafety = document.getElementById('trackSafety');
+        const trackTotal = document.getElementById('trackTotal');
+
+        // Actuators
+        const pillHvac = document.getElementById('pillHvac');
+        const pillLight = document.getElementById('pillLight');
+        const pillAlarm = document.getElementById('pillAlarm');
+        const pillSprinkler = document.getElementById('pillSprinkler');
+        const pillVent = document.getElementById('pillVent');
+        const pillPower = document.getElementById('pillPower');
+
+        const actuatorHvacSub = document.getElementById('actuatorHvacSub');
+        const actuatorLightSub = document.getElementById('actuatorLightSub');
+        const actuatorAlarmSub = document.getElementById('actuatorAlarmSub');
+        const actuatorSprinklerSub = document.getElementById('actuatorSprinklerSub');
+        const actuatorVentSub = document.getElementById('actuatorVentSub');
+        const actuatorPowerSub = document.getElementById('actuatorPowerSub');
+
+        // Tiers
+        const tierSafetyItem = document.getElementById('tierSafetyItem');
+        const tierComfortItem = document.getElementById('tierComfortItem');
+        const tierEnergyItem = document.getElementById('tierEnergyItem');
+
+        // --- TOAST NOTIFICATION SYSTEM ---
+        function showToast(message, type = 'info', duration = 3000) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `saas-toast ${type}`;
+
+            let icon = 'ℹ️';
+            if (type === 'success') icon = '✓';
+            if (type === 'danger') icon = '🚨';
+            if (type === 'warning') icon = '⚠️';
+
+            toast.innerHTML = `<span style="font-weight:700;">${icon}</span> <span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px) scale(0.95)';
+                setTimeout(() => toast.remove(), 250);
+            }, duration);
+        }
+
+        // --- SENSOR INPUT BINDINGS ---
+        tempSlider.addEventListener('input', (e) => {
+            currentInputs.temperature = parseFloat(e.target.value);
+            tempDisplay.innerText = `${currentInputs.temperature.toFixed(1)} °C`;
+            triggerAgentCycleWithLoader();
+        });
+
+        lightSlider.addEventListener('input', (e) => {
+            currentInputs.light = parseInt(e.target.value);
+            lightDisplay.innerText = `${currentInputs.light} Lux`;
+            triggerAgentCycleWithLoader();
+        });
+
+        occupancyToggle.addEventListener('change', (e) => {
+            currentInputs.occupancy = e.target.checked;
+            currentInputs.occupantCount = e.target.checked ? 1 : 0;
+            triggerAgentCycleWithLoader();
+        });
+
+        smokeToggle.addEventListener('change', (e) => {
+            currentInputs.smoke = e.target.checked;
+            if (e.target.checked) {
+                showToast("Smoke hazard sensor activated! Safety override initiated.", "danger", 3500);
+            }
+            triggerAgentCycleWithLoader();
+        });
+
+        function setTemperature(val) {
+            tempSlider.value = val;
+            tempSlider.dispatchEvent(new Event('input'));
+        }
+
+        function setLight(val) {
+            lightSlider.value = val;
+            lightSlider.dispatchEvent(new Event('input'));
+        }
+
+        function setOccupants(count) {
+            currentInputs.occupantCount = count;
+            currentInputs.occupancy = count > 0;
+            occupancyToggle.checked = currentInputs.occupancy;
+            triggerAgentCycleWithLoader();
+        }
+
+        // --- LOAD SAMPLE DATA / TRY EXAMPLE ---
+        function loadSelectedScenario(scenarioId) {
+            if (!scenarioId) return;
+            const scenario = SAMPLE_SCENARIOS.find(s => s.id === scenarioId);
+            if (!scenario) return;
+
+            currentInputs.temperature = scenario.inputs.temperature;
+            currentInputs.light = scenario.inputs.light;
+            currentInputs.occupancy = scenario.inputs.occupancy;
+            currentInputs.occupantCount = scenario.inputs.occupantCount;
+            currentInputs.smoke = scenario.inputs.smoke;
+
+            tempSlider.value = currentInputs.temperature;
+            tempDisplay.innerText = `${currentInputs.temperature.toFixed(1)} °C`;
+            lightSlider.value = currentInputs.light;
+            lightDisplay.innerText = `${currentInputs.light} Lux`;
+            occupancyToggle.checked = currentInputs.occupancy;
+            smokeToggle.checked = currentInputs.smoke;
+
+            showToast(`Loaded Scenario: ${scenario.name}`, 'info', 2800);
+            triggerAgentCycleWithLoader();
+        }
+
+        // --- RESET / NEW SESSION ---
+        function resetSession() {
+            if (autoDriftInterval) toggleAutoDrift();
+
+            currentInputs.temperature = 24.0;
+            currentInputs.light = 450;
+            currentInputs.occupancy = false;
+            currentInputs.occupantCount = 0;
+            currentInputs.smoke = false;
+
+            tempSlider.value = 24.0;
+            tempDisplay.innerText = "24.0 °C";
+            lightSlider.value = 450;
+            lightDisplay.innerText = "450 Lux";
+            occupancyToggle.checked = false;
+            smokeToggle.checked = false;
+            scenarioDropdown.value = "";
+
+            agent.actionLog = [];
+            resetTestsToDefault();
+            showToast("Session reset to factory calibrated defaults.", "success", 2500);
+            triggerAgentCycleWithLoader();
+        }
+
+        // --- AGENT DELIBERATION WITH SKELETON SHIMMER LOADER ---
+        let deliberationDebounce = null;
+
+        function triggerAgentCycleWithLoader() {
+            // Apply shimmer effect to output card while evaluating
+            outputCard.classList.add('deliberation-shimmer');
+
+            clearTimeout(deliberationDebounce);
+            deliberationDebounce = setTimeout(() => {
+                const decision = agent.decide(currentInputs);
+                lastDecision = decision;
+                renderDashboard(decision);
+                outputCard.classList.remove('deliberation-shimmer');
+            }, 100);
+        }
+
+        // --- RENDER DASHBOARD & VISUALS ---
+        function renderDashboard(decision) {
+            const p = decision.percept;
+            const act = decision.actuators;
+            const u = decision.utility;
+
+            // 1. HUD Updates
+            hudTemp.innerText = `${p.temperature}°C`;
+            hudLight.innerText = `${p.light} Lux`;
+            hudOcc.innerText = p.occupancy ? `Occupied (${p.occupantCount})` : "Empty";
+            
+            if (p.smoke) {
+                hudSmoke.innerText = "SMOKE DETECTED!";
+                hudSmoke.style.color = "#f87171";
+            } else {
+                hudSmoke.innerText = "CLEAR";
+                hudSmoke.style.color = "#4ade80";
+            }
+
+            // 2. Room Canvas Rendering
+            const combinedLuminance = Math.min(1000, p.light + (act.lightBrightness * 5));
+            const darknessRatio = Math.max(0.08, 1 - (combinedLuminance / 1000));
+            roomLightGradient.style.background = `radial-gradient(circle at 50% 30%, rgba(255, 235, 170, ${act.lightBrightness > 0 ? 0.35 : 0.04}) 0%, rgba(0, 0, 0, ${darknessRatio * 0.9}) 100%)`;
+
+            // Light Bulb
+            if (act.lightState === "EMERGENCY_AMBER") {
+                ceilingBulb.className = "bulb-core amber";
+            } else if (act.lightState !== "OFF") {
+                ceilingBulb.className = "bulb-core on";
+            } else {
+                ceilingBulb.className = "bulb-core";
+            }
+
+            // Smoke & Sprinklers
+            if (p.smoke) {
+                smokeCloudLayer.classList.add('active');
+                smokeLed.classList.add('alarm');
+            } else {
+                smokeCloudLayer.classList.remove('active');
+                smokeLed.classList.remove('alarm');
+            }
+
+            if (act.sprinklerState === "ACTIVE") {
+                sprinklerSpray.classList.add('active');
+            } else {
+                sprinklerSpray.classList.remove('active');
+            }
+
+            // HVAC Airflow
+            if (act.hvacMode.includes("COOLING") || act.hvacMode === "HEATING") {
+                hvacAirflow.classList.add('active');
+                hvacModeLabel.innerText = act.hvacMode.replace('_', ' ');
+                hvacSetpointLabel.innerText = `${act.hvacTargetTemp}°C`;
+            } else {
+                hvacAirflow.classList.remove('active');
+                hvacModeLabel.innerText = "HVAC: OFF";
+                hvacSetpointLabel.innerText = "--°C";
+            }
+
+            // Occupants
+            if (p.occupancy) {
+                occupantZone.classList.remove('vacant');
+                avatarDisplay.innerText = p.occupantCount > 1 ? "👥" : "👤";
+                occupantTag.innerText = `${p.occupantCount} Occupant${p.occupantCount > 1 ? 's' : ''}`;
+            } else {
+                occupantZone.classList.add('vacant');
+                avatarDisplay.innerText = "👤";
+                occupantTag.innerText = "Room Vacant";
+            }
+
+            // System Status Pill
+            if (act.safetyOverride || act.alarmState === "CRITICAL_ALARM") {
+                systemStatusPill.className = "system-status-indicator emergency";
+                systemStatusText.innerText = "EMERGENCY HAZARD OVERRIDE";
+            } else {
+                systemStatusPill.className = "system-status-indicator";
+                systemStatusText.innerText = p.occupancy ? "OCCUPIED : COMFORT OPTIMIZATION" : "SYSTEM NORMAL : ECO STANDBY";
+            }
+
+            // 3. Structured Output Verdict Box
+            if (act.safetyOverride) {
+                verdictBox.className = "executive-verdict-box emergency";
+                verdictHeader.innerHTML = "<span>🚨 TIER 1 SAFETY PREEMPTION ACTIVE</span>";
+                verdictBody.innerText = decision.conflicts.length > 0
+                    ? decision.conflicts[0].reason
+                    : "Smoke hazard detected! Immediate acoustic alarm, sprinkler engagement, and HVAC shutdown active.";
+            } else if (p.occupancy) {
+                verdictBox.className = "executive-verdict-box";
+                verdictHeader.innerHTML = "<span>👤 TIER 2 COMFORT & WELL-BEING DIRECTIVE</span>";
+                verdictBody.innerText = `Occupants present. The agent is regulating HVAC and smart illumination to maintain an optimal 23°C thermal comfort envelope.`;
+            } else {
+                verdictBox.className = "executive-verdict-box";
+                verdictHeader.innerHTML = "<span>🌱 TIER 3 ENERGY CONSERVATION ENGAGED</span>";
+                verdictBody.innerText = `Room is unoccupied. All non-critical electrical loads disabled, minimizing active power draw to ~${u.powerWatts} Watts.`;
+            }
+
+            // 4. Utility Scoreboard
+            scoreComfort.innerText = `${u.comfortScore}%`;
+            scoreEnergy.innerText = `${u.energyScore}%`;
+            scoreSafety.innerText = `${u.safetyScore}%`;
+            scoreTotal.innerText = `${u.totalScore}%`;
+
+            trackComfort.style.width = `${u.comfortScore}%`;
+            trackEnergy.style.width = `${u.energyScore}%`;
+            trackSafety.style.width = `${u.safetyScore}%`;
+            trackTotal.style.width = `${u.totalScore}%`;
+
+            // 5. Rule Trace Box
+            ruleTraceContent.innerHTML = decision.executedRules.map(r => `
+                <div class="trace-item">
+                    <span>${r.name} (Priority ${r.priority})</span>
+                    <span class="card-badge" style="color: ${r.category === 'SAFETY' ? '#f87171' : (r.category === 'COMFORT' ? '#60a5fa' : '#34d399')};">
+                        ${r.category}
+                    </span>
+                </div>
+            `).join('') || '<div class="trace-item"><span>Idle standby baseline</span><span class="card-badge">IDLE</span></div>';
+
+            if (decision.conflicts.length > 0) {
+                ruleTraceContent.innerHTML += `
+                    <div class="trace-item" style="border-top: 1px dashed rgba(239, 68, 68, 0.4); padding-top: 0.4rem;">
+                        <span style="color: #f87171; font-weight: 700;">⚠️ ${decision.conflicts[0].winnerRule}</span>
+                        <span class="card-badge" style="color: #fca5a5;">PREEMPTED LOWER TIERS</span>
+                    </div>
+                `;
+            }
+
+            // 6. Actuators Deck
+            pillHvac.innerText = act.hvacMode;
+            pillHvac.className = "actuator-status-pill" + (act.hvacMode.includes("COOL") ? " cooling" : (act.hvacMode === "HEATING" ? " emergency" : ""));
+            actuatorHvacSub.innerText = act.hvacMode !== "OFF" ? `Target: ${act.hvacTargetTemp}°C` : "Standby / Off";
+
+            pillLight.innerText = `${act.lightState} (${act.lightBrightness}%)`;
+            pillLight.className = "actuator-status-pill" + (act.lightBrightness > 0 ? " lighting" : "");
+            actuatorLightSub.innerText = `${act.lightBrightness}% Output (~${Math.round((act.lightBrightness/100)*120)}W)`;
+
+            pillAlarm.innerText = act.alarmState;
+            pillAlarm.className = "actuator-status-pill" + (act.alarmState === "CRITICAL_ALARM" ? " emergency" : "");
+            actuatorAlarmSub.innerText = act.alarmState === "CRITICAL_ALARM" ? "95dB Siren sounding" : "Silent monitoring";
+
+            pillSprinkler.innerText = act.sprinklerState;
+            pillSprinkler.className = "actuator-status-pill" + (act.sprinklerState === "ACTIVE" ? " cooling" : "");
+            actuatorSprinklerSub.innerText = act.sprinklerState === "ACTIVE" ? "Water discharge active" : "Standby";
+
+            pillVent.innerText = act.ventilationState;
+            pillVent.className = "actuator-status-pill" + (act.ventilationState.includes("EXHAUST") ? " emergency" : "");
+            actuatorVentSub.innerText = act.ventilationState;
+
+            pillPower.innerText = act.powerGridMode;
+            pillPower.className = "actuator-status-pill" + (act.powerGridMode === "ECO_SAVER" ? " eco" : (act.powerGridMode.includes("ISOLATION") ? " emergency" : ""));
+            actuatorPowerSub.innerText = `Power draw: ~${u.powerWatts} Watts`;
+
+            // 7. Audit Log Table
+            renderLogTable();
+        }
+
+        // --- UTILITY BUTTON: COPY RESULT ---
+        function copyVerdictToClipboard() {
+            if (!lastDecision) return;
+            const markdown = agent.generateMarkdownReport(lastDecision);
+            navigator.clipboard.writeText(markdown).then(() => {
+                showToast("Verdict copied to clipboard as formatted Markdown!", "success", 2800);
+            }).catch(() => {
+                showToast("Failed to copy to clipboard", "danger", 2500);
+            });
+        }
+
+        // --- UTILITY BUTTON: DOWNLOAD JSON ---
+        function downloadDecisionJSON() {
+            if (!lastDecision) return;
+            const jsonStr = JSON.stringify(lastDecision, null, 2);
+            downloadFile(jsonStr, `aegis_ai_verdict_${lastDecision.id}.json`, "application/json");
+            showToast("Decision JSON payload downloaded.", "success", 2500);
+        }
+
+        function downloadFile(content, filename, contentType) {
+            const blob = new Blob([content], { type: contentType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // --- AUTO DRIFT SIMULATOR ---
+        function toggleAutoDrift() {
+            const btn = document.getElementById('autoDriftToggleBtn');
+            const icon = document.getElementById('driftIcon');
+            const text = document.getElementById('driftText');
+
+            if (autoDriftInterval) {
+                clearInterval(autoDriftInterval);
+                autoDriftInterval = null;
+                icon.innerText = "⚡";
+                text.innerText = "Auto Drift";
+                btn.style.borderColor = "";
+                btn.style.color = "";
+                showToast("Auto drift paused.", "info", 2000);
+            } else {
+                icon.innerText = "⏸️";
+                text.innerText = "Pause Drift";
+                btn.style.borderColor = "var(--primary)";
+                btn.style.color = "#60a5fa";
+                showToast("Auto environment drift started (1.5s interval).", "info", 2500);
+                autoDriftInterval = setInterval(simulateDriftStep, 1500);
+            }
+        }
+
+        function simulateDriftStep() {
+            driftCycleCount++;
+            const phase = (driftCycleCount % 24) / 24;
+            const targetLight = Math.round(40 + Math.sin(phase * Math.PI * 2) * 440 + 440);
+            const targetTemp = parseFloat((22 + Math.sin(phase * Math.PI * 2) * 8.5).toFixed(1));
+
+            currentInputs.light = targetLight;
+            currentInputs.temperature = targetTemp;
+
+            if (driftCycleCount % 6 === 0 && !currentInputs.smoke) {
+                currentInputs.occupancy = !currentInputs.occupancy;
+                currentInputs.occupantCount = currentInputs.occupancy ? Math.floor(Math.random() * 2) + 1 : 0;
+            }
+
+            tempSlider.value = currentInputs.temperature;
+            tempDisplay.innerText = `${currentInputs.temperature.toFixed(1)} °C`;
+            lightSlider.value = currentInputs.light;
+            lightDisplay.innerText = `${currentInputs.light} Lux`;
+            occupancyToggle.checked = currentInputs.occupancy;
+
+            triggerAgentCycleWithLoader();
+        }
+
+        // ==========================================
+        // COLLEGE TEST CASES SECTION
+        // ==========================================
+
+        function renderTestCasesUI() {
+            const container = document.getElementById('testCasesContainer');
+            if (!container) return;
+
+            container.innerHTML = COLLEGE_TEST_CASES.map(tc => `
+                <div class="test-suite-card" id="card-${tc.id}">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <div style="font-size: 0.95rem; font-weight: 700; color: #ffffff;">${tc.title}</div>
+                            <div style="font-size: 0.72rem; color: #94a3b8; font-family: var(--font-mono);">${tc.category}</div>
+                        </div>
+                        <span class="test-status-badge" id="badge-${tc.id}">PENDING</span>
+                    </div>
+                    <p style="font-size: 0.8rem; color: #94a3b8; line-height: 1.45;">${tc.description}</p>
+                    
+                    <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.6rem; font-size: 0.75rem; font-family: var(--font-mono); color: #cbd5e1;">
+                        [T: ${tc.inputs.temperature}°C, L: ${tc.inputs.light} Lux, Occ: ${tc.inputs.occupancy}, Smoke: ${tc.inputs.smoke}]
+                    </div>
+
+                    <div style="background: rgba(15, 23, 42, 0.6); border-left: 3px solid #64748b; padding: 0.5rem 0.75rem; font-size: 0.75rem; border-radius: 0 4px 4px 0; font-family: var(--font-mono);" id="result-${tc.id}">
+                        Awaiting execution...
+                    </div>
+
+                    <div style="display: flex; gap: 0.5rem; margin-top: auto;">
+                        <button class="btn-saas-primary" style="flex: 1;" onclick="executeCollegeTest('${tc.id}')">
+                            ▶️ Run Test
+                        </button>
+                        <button class="btn-secondary" onclick="loadTestIntoDashboard('${tc.id}')" title="Load inputs into main dashboard">
+                            Load in GUI
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function executeCollegeTest(tcId) {
+            const testCase = COLLEGE_TEST_CASES.find(t => t.id === tcId);
+            if (!testCase) return;
+
+            const decision = agent.decide(testCase.inputs);
+            const verification = testCase.verify(decision);
+
+            const badge = document.getElementById(`badge-${tcId}`);
+            const resultBox = document.getElementById(`result-${tcId}`);
+
+            if (verification.passed) {
+                badge.className = "test-status-badge passed";
+                badge.innerText = "PASSED ✓";
+                resultBox.style.borderLeftColor = "var(--status-success)";
+                resultBox.style.color = "#86efac";
+                resultBox.innerHTML = `<strong>Result:</strong> ${verification.message}<br><span style="color:#94a3b8; font-size:0.7rem;">Decision: ${decision.summary}</span>`;
+                showToast(`${testCase.title.split(':')[0]}: Passed`, "success", 2000);
+            } else {
+                badge.className = "test-status-badge failed";
+                badge.innerText = "FAILED ✗";
+                resultBox.style.borderLeftColor = "var(--status-danger)";
+                resultBox.style.color = "#fca5a5";
+                resultBox.innerHTML = `<strong>Failed:</strong> ${verification.message}`;
+            }
+        }
+
+        function runAllCollegeTests() {
+            COLLEGE_TEST_CASES.forEach(tc => executeCollegeTest(tc.id));
+            showToast("All 5 University Test Cases verified!", "success", 3000);
+        }
+
+        function resetTestsToDefault() {
+            COLLEGE_TEST_CASES.forEach(tc => {
+                const badge = document.getElementById(`badge-${tc.id}`);
+                const resultBox = document.getElementById(`result-${tc.id}`);
+                if (badge) {
+                    badge.className = "test-status-badge";
+                    badge.innerText = "PENDING";
+                }
+                if (resultBox) {
+                    resultBox.style.borderLeftColor = "#64748b";
+                    resultBox.style.color = "";
+                    resultBox.innerText = "Awaiting execution...";
+                }
+            });
+        }
+
+        function loadTestIntoDashboard(tcId) {
+            const testCase = COLLEGE_TEST_CASES.find(t => t.id === tcId);
+            if (!testCase) return;
+
+            currentInputs.temperature = testCase.inputs.temperature;
+            currentInputs.light = testCase.inputs.light;
+            currentInputs.occupancy = testCase.inputs.occupancy;
+            currentInputs.occupantCount = testCase.inputs.occupantCount;
+            currentInputs.smoke = testCase.inputs.smoke;
+
+            tempSlider.value = currentInputs.temperature;
+            tempDisplay.innerText = `${currentInputs.temperature.toFixed(1)} °C`;
+            lightSlider.value = currentInputs.light;
+            lightDisplay.innerText = `${currentInputs.light} Lux`;
+            occupancyToggle.checked = currentInputs.occupancy;
+            smokeToggle.checked = currentInputs.smoke;
+
+            switchTab('tab-dashboard');
+            triggerAgentCycleWithLoader();
+            showToast(`Loaded ${testCase.title} into GUI`, "info", 2500);
+        }
+
+        // ==========================================
+        // AUDIT LOGS TABLE & EXPORT
+        // ==========================================
+
+        function renderLogTable() {
+            const tbody = document.getElementById('logTableBody');
+            if (!tbody) return;
+
+            const categoryFilter = document.getElementById('logCategoryFilter').value;
+            const query = (document.getElementById('logSearch').value || "").toLowerCase();
+
+            const filteredLogs = agent.actionLog.filter(log => {
+                if (categoryFilter === "SAFETY" && !log.percept.smoke && log.actuators.alarmState === "NORMAL") return false;
+                if (categoryFilter === "COMFORT" && (!log.percept.occupancy || log.percept.smoke)) return false;
+                if (categoryFilter === "ENERGY" && (log.percept.occupancy || log.percept.smoke)) return false;
+                if (categoryFilter === "CONFLICT" && (!log.conflicts || log.conflicts.length === 0)) return false;
+
+                if (query) {
+                    const str = `${log.timestamp} ${JSON.stringify(log.percept)} ${log.summary} ${log.executedRules.map(r => r.name).join(' ')}`.toLowerCase();
+                    return str.includes(query);
+                }
+                return true;
+            });
+
+            tbody.innerHTML = filteredLogs.map(log => {
+                const tagColor = log.actuators.safetyOverride ? "#f87171" : (log.percept.occupancy ? "#60a5fa" : "#34d399");
+                const tagLabel = log.actuators.safetyOverride ? "SAFETY" : (log.percept.occupancy ? "COMFORT" : "ENERGY");
+                const rulesStr = log.executedRules.map(r => `<span class="card-badge">${r.name}</span>`).join(' ') || '<span style="color:#64748b;">Idle baseline</span>';
+
+                return `
+                    <tr>
+                        <td style="font-family: var(--font-mono); font-size: 0.75rem;">${log.timestamp}</td>
+                        <td style="font-family: var(--font-mono); font-size: 0.75rem;">
+                            [T:${log.percept.temperature}°C, L:${log.percept.light}Lx, Occ:${log.percept.occupancy}, Smoke:${log.percept.smoke}]
+                        </td>
+                        <td>${rulesStr}</td>
+                        <td><span class="card-badge" style="color: ${tagColor};">${tagLabel}</span></td>
+                        <td style="font-family: var(--font-mono); font-weight: 700;">${log.utility.totalScore}%</td>
+                        <td style="font-size: 0.75rem;">${log.summary}</td>
+                        <td style="font-size: 0.75rem; color: #94a3b8;">
+                            ${log.conflicts.length > 0 ? `<strong style="color:#f87171;">⚠️ ${log.conflicts[0].reason}</strong>` : 'Multi-objective satisfaction'}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function filterLogs() {
+            renderLogTable();
+        }
+
+        function clearLogs() {
+            agent.actionLog = [];
+            renderLogTable();
+            showToast("Audit log cleared.", "info", 2000);
+        }
+
+        function exportLogsCSV() {
+            if (agent.actionLog.length === 0) {
+                showToast("No log records to export!", "warning", 2500);
+                return;
+            }
+            let csv = "Timestamp,Temperature_C,Light_Lux,Occupancy,Smoke,Active_Rules,Total_Utility,Summary\n";
+            agent.actionLog.forEach(l => {
+                const rules = l.executedRules.map(r => r.name).join('; ');
+                csv += `"${l.timestamp}",${l.percept.temperature},${l.percept.light},${l.percept.occupancy},${l.percept.smoke},"${rules}",${l.utility.totalScore},"${l.summary.replace(/"/g, '""')}"\n`;
+            });
+            downloadFile(csv, "aegis_ai_action_log.csv", "text/csv");
+            showToast("Exported action log to CSV.", "success", 2500);
+        }
+
+        function exportLogsJSON() {
+            if (agent.actionLog.length === 0) {
+                showToast("No log records to export!", "warning", 2500);
+                return;
+            }
+            const jsonStr = JSON.stringify(agent.actionLog, null, 2);
+            downloadFile(jsonStr, "aegis_ai_action_log.json", "application/json");
+            showToast("Exported action log to JSON.", "success", 2500);
+        }
+
+        // --- TAB SWITCHING ---
+        document.querySelectorAll('.nav-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                switchTab(tabId);
+            });
+        });
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(c => c.classList.remove('active'));
+
+            const targetBtn = document.querySelector(`.nav-pill[data-tab="${tabId}"]`);
+            const targetContent = document.getElementById(tabId);
+
+            if (targetBtn) targetBtn.classList.add('active');
+            if (targetContent) targetContent.classList.add('active');
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTestCasesUI();
+            triggerAgentCycleWithLoader();
+        });
+    </script>
+</body>
+</html>
